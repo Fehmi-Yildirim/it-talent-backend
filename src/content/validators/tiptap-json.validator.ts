@@ -82,25 +82,35 @@ function isValidMark(mark: unknown): boolean {
         if (
             !hasOnlyKeys(mark, ['type', 'attrs']) ||
             !isRecord(mark.attrs) ||
-            !hasOnlyKeys(mark.attrs, ['href', 'target', 'rel', 'class']) ||
+            !hasOnlyKeys(mark.attrs, [
+                'href',
+                'target',
+                'rel',
+                'class',
+                'title',
+            ]) ||
             !isSafeHref(mark.attrs.href)
         ) {
-            return false;
+            return false
         }
 
         if (
             mark.attrs.target !== undefined &&
             !['_blank', '_self'].includes(mark.attrs.target as string)
         ) {
-            return false;
+            return false
         }
 
         return (
             (mark.attrs.rel === undefined ||
                 typeof mark.attrs.rel === 'string') &&
             (mark.attrs.class === undefined ||
-                typeof mark.attrs.class === 'string')
-        );
+                mark.attrs.class === null ||
+                typeof mark.attrs.class === 'string') &&
+            (mark.attrs.title === undefined ||
+                mark.attrs.title === null ||
+                typeof mark.attrs.title === 'string')
+        )
     }
 
     return hasOnlyKeys(mark, ['type']);

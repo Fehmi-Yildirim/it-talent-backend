@@ -436,7 +436,7 @@ export class CandidatesService {
     const extension = this.getFileExtension(file.originalname).toLowerCase()
     if (extension === '.pdf') return null
 
-    const workDirectory = await mkdtemp(join(tmpdir(), 'it-talent-cv-'))
+    const workDirectory = await mkdtemp(join(tmpdir(), 'matchit-cv-'))
     const inputPath = join(workDirectory, `input${extension}`)
     const outputPath = join(workDirectory, 'input.pdf')
 

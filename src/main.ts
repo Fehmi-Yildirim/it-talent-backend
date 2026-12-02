@@ -26,8 +26,8 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('IT Talent API')
-    .setDescription('IT Talent backend API')
+    .setTitle('MatchIT API')
+    .setDescription('MatchIT backend API')
     .setVersion('1.0')
     .addBearerAuth(
       {

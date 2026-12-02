@@ -227,18 +227,18 @@ async function main() {
 
         const company = await prisma.company.upsert({
             where: {
-                slug: 'it-talent-test-company',
+                slug: 'matchit-test-company',
             },
             update: {
-                name: 'IT Talent Test Company',
+                name: 'MatchIT Test Company',
                 website: 'https://example.com',
                 description:
                     'Test company for recruiter and job E2E testing.',
                 location: 'Amsterdam',
             },
             create: {
-                name: 'IT Talent Test Company',
-                slug: 'it-talent-test-company',
+                name: 'MatchIT Test Company',
+                slug: 'matchit-test-company',
                 website: 'https://example.com',
                 description:
                     'Test company for recruiter and job E2E testing.',

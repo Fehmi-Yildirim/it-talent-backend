@@ -88,5 +88,5 @@ npm run test:cov
 
 ## Related repositories
 
-- [Frontend](https://github.com/Fehmi-Yildirim/it-talent-frontend)
+- [Frontend](https://github.com/Fehmi-Yildirim/matchit-frontend)
 - [Project documentation](https://github.com/Fehmi-Yildirim/it-talent-frontend/tree/main/docs)

@@ -1,4 +1,4 @@
-# IT Talent Backend
+# MatchIT Backend
 
 <p align="center">
   <a href="https://nestjs.com/" target="_blank">
@@ -12,7 +12,7 @@
 
 ## Description
 
-IT Talent Backend is a NestJS and TypeScript backend application.
+MatchIT Backend is a NestJS and TypeScript backend application.
 
 ## Project setup
 

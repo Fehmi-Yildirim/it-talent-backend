@@ -4,7 +4,7 @@ import { PrismaService } from '../database/prisma.service';
 
 @Controller('health')
 export class HealthController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   @Get()
   async check() {
@@ -12,7 +12,7 @@ export class HealthController {
 
     return {
       status: 'ok',
-      service: 'it-talent-backend',
+      service: 'matchit-backend',
       database: 'ok',
     };
   }

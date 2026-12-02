@@ -156,7 +156,7 @@ describe('10 - Applications (e2e)', () => {
         testCvUploadDir = mkdtempSync(
             join(
                 tmpdir(),
-                'it-talent-cvs-',
+                'matchit-cvs-',
             ),
         )
 

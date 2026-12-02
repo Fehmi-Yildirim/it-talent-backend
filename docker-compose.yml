@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17
-    container_name: it-talent-postgres
+    container_name: matchit-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres

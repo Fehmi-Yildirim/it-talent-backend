@@ -3,7 +3,7 @@ import { validateEnvironment } from './env.validation';
 describe('validateEnvironment', () => {
     const validConfig = {
         NODE_ENV: 'development',
-        DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/it_talent',
+        DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/matchit',
         JWT_SECRET: 'a-local-development-secret',
         CORS_ORIGIN: 'http://localhost:5173',
         PORT: '3000',
@@ -29,7 +29,7 @@ describe('validateEnvironment', () => {
         expect(() =>
             validateEnvironment({
                 ...validConfig,
-                DATABASE_URL: 'mysql://localhost/it_talent',
+                DATABASE_URL: 'mysql://localhost/matchit',
             }),
         ).toThrow('DATABASE_URL must be a valid PostgreSQL URL');
     });

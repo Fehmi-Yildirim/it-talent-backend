@@ -6,11 +6,11 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: it_talent
+      POSTGRES_DB: matchit
     ports:
       - "5432:5432"
     volumes:
-      - it_talent_postgres_data:/var/lib/postgresql/data
+      - matchit_postgres_data:/var/lib/postgresql/data
 
 volumes:
-  it_talent_postgres_data:
+  matchit_postgres_data:

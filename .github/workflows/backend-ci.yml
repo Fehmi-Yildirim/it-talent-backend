@@ -30,7 +30,7 @@ jobs:
       - name: Generate Prisma Client
         run: npx prisma generate
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/it_talent
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/matchit
 
       - name: Build
         run: npm run build
@@ -49,13 +49,13 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_DB: it_talent
+          POSTGRES_DB: matchit
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d it_talent"
+          --health-cmd "pg_isready -U postgres -d matchit"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -76,22 +76,22 @@ jobs:
       - name: Generate Prisma Client
         run: npx prisma generate
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/it_talent
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/matchit
 
       - name: Apply database migrations
         run: npx prisma migrate deploy
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/it_talent
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/matchit
 
       - name: Seed test database
         run: npx prisma db seed
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/it_talent
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/matchit
 
       - name: Seed E2E test accounts
         run: npm run db:seed:e2e
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/it_talent
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/matchit
           NODE_ENV: test
           E2E_ADMIN_PASSWORD: Admin12345!
           E2E_CANDIDATE_PASSWORD: Candidate12345!
@@ -99,6 +99,6 @@ jobs:
       - name: Run end-to-end tests
         run: npm run test:e2e
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/it_talent
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/matchit
           JWT_SECRET: ci-test-secret-not-for-production
           NODE_ENV: test

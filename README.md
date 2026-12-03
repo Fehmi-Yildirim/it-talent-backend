@@ -1,8 +1,14 @@
 # MatchIT Backend
 
-\<p align="center">   \<a href="[https://nestjs.com/](https://nestjs.com/)" target="\_blank">     \<img src="[https://nestjs.com/img/logo-small.svg](https://nestjs.com/img/logo-small.svg)" width="120" alt="Nest Logo" />   \</a> \</p>
+<p align="center">
+  <a href="https://nestjs.com/" target="_blank">
+    <img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" />
+  </a>
+</p>
 
-\<p align="center">   A progressive \<a href="[https://nodejs.org](https://nodejs.org)" target="\_blank">Node.js\</a> framework for building efficient and scalable server-side applications. \</p>
+<p align="center">
+  A progressive <a href="https://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.
+</p>
 
 ## Description
 
@@ -120,12 +126,12 @@ Default limits:
 
 The limits can be configured using the following environment variables:
 
-| Variable               | Default | Description                                    |
+| Variable | Default | Description |
 | ---------------------- | ------: | ---------------------------------------------- |
-| `AUTH_LOGIN_TTL_MS`    | `60000` | Login rate-limit window in milliseconds        |
-| `AUTH_LOGIN_LIMIT`     |     `5` | Maximum login requests per window              |
+| `AUTH_LOGIN_TTL_MS` | `60000` | Login rate-limit window in milliseconds |
+| `AUTH_LOGIN_LIMIT` | `5` | Maximum login requests per window |
 | `AUTH_REGISTER_TTL_MS` | `60000` | Registration rate-limit window in milliseconds |
-| `AUTH_REGISTER_LIMIT`  |     `3` | Maximum registration requests per window       |
+| `AUTH_REGISTER_LIMIT` | `3` | Maximum registration requests per window |
 
 All four values must be positive safe integers. The default rate-limit window is 60 seconds.
 
@@ -142,18 +148,82 @@ If the API runs behind a reverse proxy or load balancer, ensure that:
 
 Do not enable broad proxy trust without verifying the deployment configuration. Incorrect proxy trust can allow clients to spoof their IP address and bypass IP-based rate limits.
 
+## Local Development & E2E Testing
+
+### First-time setup
+
+After cloning the repository, install the dependencies:
+
+```powershell
+npm install
+```
+
+To prepare the local E2E testing environment and run the complete E2E test suite, execute:
+
+```powershell
+npm run test:e2e:local
+```
+
+This command automatically:
+
+- Starts the dedicated local PostgreSQL test container.
+- Waits until PostgreSQL is ready.
+- Creates the isolated E2E database if it does not exist.
+- Applies all Prisma migrations.
+- Runs the base database seed.
+- Creates the required E2E test fixtures.
+- Executes the complete E2E test suite.
+
+**Requirements:**
+
+- Docker Desktop must be installed and running.
+- Node.js and npm must be installed.
+- Local port 5434 must be available.
+
+No manual PowerShell environment variables or database setup are required.
+
+### Running E2E tests during development
+
+After the initial setup, run:
+
+```powershell
+npm run test:e2e
+```
+
+This executes the E2E tests against the already prepared local test database.
+
+Make sure the dedicated PostgreSQL test container is running and the E2E fixtures are available.
+
+### When to run the local setup again
+
+Run `npm run test:e2e:local` again when:
+
+- Setting up a fresh clone.
+- The local E2E database is missing or unavailable.
+- Database migrations or E2E fixtures have changed.
+
+### Database isolation and safety
+
+E2E tests use a dedicated local PostgreSQL database.
+
+They must never connect to the normal development database or a production database. The E2E setup must not reset, delete, or modify existing development or production data.
+
+No Neon or Render configuration is required for local E2E testing.
+
 ## Run tests
 
 ```powershell
 # Unit tests
 npm run test
 
-# End-to-end tests
+# End-to-end tests (requires an already prepared E2E database)
 npm run test:e2e
 
 # Test coverage
 npm run test:cov
 ```
+
+For first-time E2E setup, use `npm run test:e2e:local` as described in the Local Development & E2E Testing section.
 
 ## Related repositories
 

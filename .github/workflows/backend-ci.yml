@@ -95,6 +95,7 @@ jobs:
           NODE_ENV: test
           E2E_ADMIN_PASSWORD: Admin12345!
           E2E_CANDIDATE_PASSWORD: Candidate12345!
+          E2E_RECRUITER_PASSWORD: Recruiter12345!
 
       - name: Run end-to-end tests
         run: npm run test:e2e
